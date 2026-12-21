@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1284" viewBox="0 0 1900 1284">
+  <defs>
+    <filter id="soft" x="-20%" y="-25%" width="140%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1b3a32" flood-opacity=".11"/></filter>
+    <marker id="flow" viewBox="0 0 14 14" refX="11.5" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.2 L12 7 L1 12.8" fill="none" stroke="#314b43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="1900" height="1284" fill="#fffefb"/>
+  
+  <rect x="0" y="0" width="1900" height="112" fill="#f7f2e8"/>
+  <rect x="0" y="0" width="1900" height="6" fill="#153d35"/>
+  <rect x="54" y="29" width="6" height="57" rx="3" fill="#8a6eb5"/>
+  <text x="78" y="60" font-family="'Noto Serif SC','SimSun','Microsoft YaHei',serif" font-size="35" font-weight="700" fill="#173b35">BookNest 借阅状态机</text>
+  <text x="79" y="90" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="17.5" fill="#61746a">UML 状态图（State Machine Diagram）· 关键对象：Loan 借阅记录　｜　作者：王家浩　学号：2024214372　｜　2026-12-21</text>
+  <g transform="translate(1546,35)">
+    <rect x="0" y="0" width="300" height="44" rx="22" fill="#173b35"/>
+    <circle cx="23" cy="22" r="5" fill="#f4bb78"/>
+    <text x="38" y="28" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.5" font-weight="600" fill="#fff7e7">BookNest · 实验2 DevCloud</text>
+  </g>
+  <line x1="0" y1="112" x2="1900" y2="112" stroke="#e5dac8" stroke-width="1.5"/>
+
+
+  <g filter="url(#soft)">
+    <rect x="390" y="450" width="350" height="140" rx="26" fill="#e8f5ef" stroke="#2c806d" stroke-width="2.6"/>
+    <circle cx="421" cy="493" r="7" fill="#2c806d"/>
+    <text x="440" y="504" font-family="'Noto Serif SC','SimSun','Microsoft YaHei',serif" font-size="31" font-weight="700" fill="#1c594b">借阅中</text>
+    <text x="716" y="499" text-anchor="end" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#2c806d" opacity=".72">BORROWED</text>
+    <line x1="418" y1="526" x2="714" y2="526" stroke="#2c806d" stroke-width="1.1" opacity=".35"/>
+    <text x="419" y="558" font-family="Consolas,'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.5" fill="#1c594b" opacity=".86">now ≤ dueAt ∧ renewedCount = 0</text>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="980" y="200" width="350" height="140" rx="26" fill="#fff4d4" stroke="#b18528" stroke-width="2.6"/>
+    <circle cx="1011" cy="243" r="7" fill="#b18528"/>
+    <text x="1030" y="254" font-family="'Noto Serif SC','SimSun','Microsoft YaHei',serif" font-size="31" font-weight="700" fill="#755714">已续借</text>
+    <text x="1306" y="249" text-anchor="end" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#b18528" opacity=".72">RENEWED</text>
+    <line x1="1008" y1="276" x2="1304" y2="276" stroke="#b18528" stroke-width="1.1" opacity=".35"/>
+    <text x="1009" y="308" font-family="Consolas,'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.5" fill="#755714" opacity=".86">now ≤ dueAt ∧ renewedCount = 1</text>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="980" y="700" width="350" height="140" rx="26" fill="#fde8e3" stroke="#c35e50" stroke-width="2.6"/>
+    <circle cx="1011" cy="743" r="7" fill="#c35e50"/>
+    <text x="1030" y="754" font-family="'Noto Serif SC','SimSun','Microsoft YaHei',serif" font-size="31" font-weight="700" fill="#8b3f34">已逾期</text>
+    <text x="1306" y="749" text-anchor="end" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#c35e50" opacity=".72">OVERDUE</text>
+    <line x1="1008" y1="776" x2="1304" y2="776" stroke="#c35e50" stroke-width="1.1" opacity=".35"/>
+    <text x="1009" y="808" font-family="Consolas,'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.5" fill="#8b3f34" opacity=".86">now &gt; dueAt ∧ status = active</text>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="1495" y="450" width="310" height="140" rx="26" fill="#e8f0f7" stroke="#55819d" stroke-width="2.6"/>
+    <circle cx="1526" cy="493" r="7" fill="#55819d"/>
+    <text x="1545" y="504" font-family="'Noto Serif SC','SimSun','Microsoft YaHei',serif" font-size="31" font-weight="700" fill="#2f607d">已归还</text>
+    <text x="1781" y="499" text-anchor="end" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#55819d" opacity=".72">RETURNED</text>
+    <line x1="1523" y1="526" x2="1779" y2="526" stroke="#55819d" stroke-width="1.1" opacity=".35"/>
+    <text x="1524" y="558" font-family="Consolas,'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.5" fill="#2f607d" opacity=".86">status = returned ∧ returnedAt ≠ null</text>
+  </g>
+  <g><circle cx="135" cy="520" r="22" fill="#243a34"/><text x="135" y="488" text-anchor="middle" font-family="Consolas,monospace" font-size="13" font-weight="700" fill="#778b80">start</text></g>
+  <g><circle cx="1860" cy="520" r="19" fill="#fffefb" stroke="#243a34" stroke-width="2.6"/><circle cx="1860" cy="520" r="11" fill="#243a34"/><text x="1860" y="488" text-anchor="middle" font-family="Consolas,monospace" font-size="13" font-weight="700" fill="#778b80">final</text></g>
+  <g fill="none" stroke="#314b43" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="158" y1="520" x2="384" y2="520" marker-end="url(#flow)"/>
+    <path d="M700 450 C710 350 820 303 978 298" marker-end="url(#flow)"/>
+    <path d="M630 592 C700 652 810 720 978 747" marker-end="url(#flow)"/>
+    <line x1="742" y1="520" x2="1490" y2="520" marker-end="url(#flow)"/>
+    <path d="M1332 275 C1388 275 1420 305 1420 355 L1420 640 C1420 690 1360 700 1260 702" marker-end="url(#flow)"/>
+    <line x1="1332" y1="305" x2="1568" y2="447" marker-end="url(#flow)"/>
+    <path d="M1332 785 C1400 785 1450 730 1500 655 C1540 604 1595 590 1636 590" marker-end="url(#flow)"/>
+    <line x1="1808" y1="520" x2="1840" y2="520" marker-end="url(#flow)"/>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="184.0" y="541" width="132" height="30" rx="15" fill="#fff3df" stroke="#e2b878" stroke-width="1.4"/>
+    <text x="250" y="557" text-anchor="middle" dominant-baseline="middle" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="16.2" font-weight="700" fill="#7e5424">① 借书成功</text>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="794.0" y="368" width="132" height="30" rx="15" fill="#fff6db" stroke="#d6b45c" stroke-width="1.4"/>
+    <text x="860" y="384" text-anchor="middle" dominant-baseline="middle" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="16.2" font-weight="700" fill="#795b1f">② 续借成功</text>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="651.0" y="627" width="218" height="30" rx="15" fill="#fff0e8" stroke="#e0b09a" stroke-width="1.4"/>
+    <text x="760" y="643" text-anchor="middle" dominant-baseline="middle" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="16.2" font-weight="700" fill="#8a4730">③ 到期未还 · 时间事件</text>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="1044.0" y="478" width="132" height="30" rx="15" fill="#eaf6fb" stroke="#91c1d2" stroke-width="1.4"/>
+    <text x="1110" y="494" text-anchor="middle" dominant-baseline="middle" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="16.2" font-weight="700" fill="#27657d">④ 归还图书</text>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="1531.0" y="311" width="218" height="30" rx="15" fill="#fff6db" stroke="#d6b45c" stroke-width="1.4"/>
+    <text x="1640" y="327" text-anchor="middle" dominant-baseline="middle" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="16.2" font-weight="700" fill="#795b1f">⑤ 到期未还 · 时间事件</text>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="1446.0" y="345" width="132" height="30" rx="15" fill="#eaf6fb" stroke="#91c1d2" stroke-width="1.4"/>
+    <text x="1512" y="361" text-anchor="middle" dominant-baseline="middle" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="16.2" font-weight="700" fill="#27657d">⑥ 归还图书</text>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="1544.0" y="659" width="148" height="30" rx="15" fill="#fdeeea" stroke="#e0a69e" stroke-width="1.4"/>
+    <text x="1618" y="675" text-anchor="middle" dominant-baseline="middle" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="16.2" font-weight="700" fill="#914238">⑦ 逾期归还</text>
+  </g>
+<text x="1861" y="472" text-anchor="middle" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="14.5" font-weight="600" fill="#547469">借阅完成</text>
+  <defs><clipPath id="tableClip"><rect x="80" y="884" width="1740" height="252" rx="16"/></clipPath></defs>
+  <rect x="80" y="884" width="1740" height="252" rx="16" fill="#fffdf8" stroke="#d8d0c1" stroke-width="1.5"/>
+  <g clip-path="url(#tableClip)">
+    <rect x="80" y="884" width="1740" height="34" fill="#173b35"/>
+    <rect x="80" y="918" width="1740" height="25" fill="#f5f8f4"/>
+    <rect x="80" y="968" width="1740" height="25" fill="#f5f8f4"/>
+    <rect x="80" y="1018" width="1740" height="25" fill="#f5f8f4"/>
+    <rect x="80" y="1068" width="1740" height="25" fill="#f5f8f4"/>
+
+    <text x="102" y="907" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.5" font-weight="700" fill="#fff6e5">编号</text>
+    <text x="158" y="907" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.5" font-weight="700" fill="#fff6e5">状态迁移</text>
+    <text x="404" y="907" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.5" font-weight="700" fill="#fff6e5">触发事件 [守卫条件]</text>
+    <text x="1022" y="907" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.5" font-weight="700" fill="#fff6e5">动作 / 结果</text>
+
+    <text x="102" y="942" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="16.3" font-weight="700" fill="#9a522f">①</text>
+    <text x="158" y="942" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" font-weight="600" fill="#294d42">初始 → 借阅中</text>
+    <text x="404" y="942" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" fill="#405850">借书成功 [未下架 ∧ 库存&gt;0 ∧ 无在借重复 ∧ 在借数&lt;5]</text>
+    <text x="1022" y="942" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" fill="#405850">/ 写入Loan，availableCopies−1，dueAt = borrowedAt + 30天</text>
+
+    <text x="102" y="967" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="16.3" font-weight="700" fill="#9a522f">②</text>
+    <text x="158" y="967" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" font-weight="600" fill="#294d42">借阅中 → 已续借</text>
+    <text x="404" y="967" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" fill="#405850">续借成功 [now ≤ dueAt ∧ renewedCount = 0]</text>
+    <text x="1022" y="967" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" fill="#405850">/ renewedCount+1，dueAt ← dueAt + 15天</text>
+
+    <text x="102" y="992" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="16.3" font-weight="700" fill="#9a522f">③</text>
+    <text x="158" y="992" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" font-weight="600" fill="#294d42">借阅中 → 已逾期</text>
+    <text x="404" y="992" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" fill="#405850">时间事件 [now &gt; dueAt（到期未还）]</text>
+    <text x="1022" y="992" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" fill="#405850">/ 派生状态 = 已逾期，禁止续借，只能归还</text>
+
+    <text x="102" y="1017" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="16.3" font-weight="700" fill="#9a522f">④</text>
+    <text x="158" y="1017" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" font-weight="600" fill="#294d42">借阅中 → 已归还</text>
+    <text x="404" y="1017" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" fill="#405850">归还图书 [借阅有效 ∧ 状态为借阅中]</text>
+    <text x="1022" y="1017" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" fill="#405850">/ returnedAt=now，status=returned，可借库存+1</text>
+
+    <text x="102" y="1042" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="16.3" font-weight="700" fill="#9a522f">⑤</text>
+    <text x="158" y="1042" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" font-weight="600" fill="#294d42">已续借 → 已逾期</text>
+    <text x="404" y="1042" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" fill="#405850">时间事件 [now &gt; dueAt（到期未还）]</text>
+    <text x="1022" y="1042" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" fill="#405850">/ 派生状态 = 已逾期，续借通道关闭，只能归还</text>
+
+    <text x="102" y="1067" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="16.3" font-weight="700" fill="#9a522f">⑥</text>
+    <text x="158" y="1067" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" font-weight="600" fill="#294d42">已续借 → 已归还</text>
+    <text x="404" y="1067" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" fill="#405850">归还图书 [借阅有效 ∧ 状态为已续借]</text>
+    <text x="1022" y="1067" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" fill="#405850">/ returnedAt=now，status=returned，可借库存+1</text>
+
+    <text x="102" y="1092" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="16.3" font-weight="700" fill="#9a522f">⑦</text>
+    <text x="158" y="1092" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" font-weight="600" fill="#294d42">已逾期 → 已归还</text>
+    <text x="404" y="1092" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" fill="#405850">归还图书 [状态为已逾期 ∧ 收到归还请求]</text>
+    <text x="1022" y="1092" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.3" fill="#405850">/ returnedAt=now，status=returned，可借库存+1</text>
+
+  </g>
+
+  <text x="86" y="1165" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.6" fill="#526a60">• 时间事件：now 严格大于 dueAt 时进入「已逾期」；now = dueAt 仍为未逾期。续借只改变 dueAt，不改变已借出时间。</text>
+  <text x="86" y="1193" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.6" fill="#526a60">• 守卫不满足时请求不迁移并返回 409（如逾期续借、再次续借、重复归还）；「已逾期 / 已续借」由 loan_state(loan, now) 派生，数据库 status 仅存 active / returned。</text>
+
+  <rect x="0" y="1210" width="1900" height="74" fill="#fbf8f0"/>
+  <g font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-size="15.5" fill="#596c63">
+    <circle cx="65" cy="1247" r="9" fill="#243a34"/><text x="84" y="1252">初始状态</text>
+    <circle cx="217" cy="1247" r="9" fill="none" stroke="#243a34" stroke-width="2.2"/><circle cx="217" cy="1247" r="4.5" fill="#243a34"/><text x="236" y="1252">终止状态</text>
+    <line x1="377" y1="1247" x2="435" y2="1247" stroke="#314b43" stroke-width="2.3"/><polygon points="435,1240 446,1247 435,1254" fill="none" stroke="#314b43" stroke-width="1.6"/><text x="458" y="1252">事件 [守卫条件] / 动作（编号与表中迁移对应）</text>
+    <text x="1840" y="1252" text-anchor="end" fill="#9a9c90">4 个命名状态 · 7 条状态迁移 + 终止 · 对象：Loan</text>
+  </g>
+</svg>

@@ -1,0 +1,112 @@
+{
+  "captured_at": "2026-12-21T16:27:03+0800",
+  "owner": "mike-sl-ig",
+  "repo": "BookNest-dev",
+  "milestone": {
+    "number": 1,
+    "title": "Sprint 1 · 从设计到公网交付",
+    "description": "负责人：王家浩（2024214372）｜开始日期：2026-12-21｜结束日期：2026-12-27\n迭代目标：完成 BookNest 需求与 UML 设计、前后端实现、Git 冲突演练、持续构建及公网部署验收。\n验收口径：36+ 项自动化测试通过；远程仓库提交可追溯；核心借阅/续借/归还流程在公网地址可用；实验报告与证据完整归档。",
+    "due_on": "2026-12-27T00:00:00Z",
+    "open_issues": 4,
+    "closed_issues": 2
+  },
+  "issues": [
+    {
+      "key": "design",
+      "number": 1,
+      "title": "[设计] BookNest 领域建模、UML 三图与设计说明",
+      "state": "open",
+      "state_reason": null,
+      "assignee": "mike-sl-ig",
+      "milestone": "Sprint 1 · 从设计到公网交付",
+      "labels": [
+        "type:设计",
+        "status:进行中"
+      ],
+      "comments": 1,
+      "html_url": "https://github.com/mike-sl-ig/BookNest-dev/issues/1",
+      "updated_at": "2026-12-21T08:26:37Z"
+    },
+    {
+      "key": "backend",
+      "number": 2,
+      "title": "[开发] 实现认证、馆藏、借阅续借归还领域服务与 REST API",
+      "state": "closed",
+      "state_reason": "completed",
+      "assignee": "mike-sl-ig",
+      "milestone": "Sprint 1 · 从设计到公网交付",
+      "labels": [
+        "type:开发",
+        "status:已完成"
+      ],
+      "comments": 2,
+      "html_url": "https://github.com/mike-sl-ig/BookNest-dev/issues/2",
+      "updated_at": "2026-12-21T08:26:57Z"
+    },
+    {
+      "key": "frontend",
+      "number": 3,
+      "title": "[开发] 完成 BookNest 前端交互与我的借阅筛选功能",
+      "state": "closed",
+      "state_reason": "completed",
+      "assignee": "mike-sl-ig",
+      "milestone": "Sprint 1 · 从设计到公网交付",
+      "labels": [
+        "type:开发",
+        "status:已完成"
+      ],
+      "comments": 2,
+      "html_url": "https://github.com/mike-sl-ig/BookNest-dev/issues/3",
+      "updated_at": "2026-12-21T08:27:02Z"
+    },
+    {
+      "key": "build",
+      "number": 4,
+      "title": "[构建] 增加可复现的构建自检脚本并保存通过结果",
+      "state": "open",
+      "state_reason": null,
+      "assignee": "mike-sl-ig",
+      "milestone": "Sprint 1 · 从设计到公网交付",
+      "labels": [
+        "type:测试",
+        "status:待办"
+      ],
+      "comments": 0,
+      "html_url": "https://github.com/mike-sl-ig/BookNest-dev/issues/4",
+      "updated_at": "2026-12-21T08:26:15Z"
+    },
+    {
+      "key": "deploy",
+      "number": 5,
+      "title": "[部署] 将 BookNest 发布到公网并验证核心借阅流程与持久化",
+      "state": "open",
+      "state_reason": null,
+      "assignee": "mike-sl-ig",
+      "milestone": "Sprint 1 · 从设计到公网交付",
+      "labels": [
+        "type:部署",
+        "status:待办"
+      ],
+      "comments": 0,
+      "html_url": "https://github.com/mike-sl-ig/BookNest-dev/issues/5",
+      "updated_at": "2026-12-21T08:26:18Z"
+    },
+    {
+      "key": "docs",
+      "number": 6,
+      "title": "[文档] 编写 GitHub Wiki 两篇文档、完善 README 与实验报告",
+      "state": "open",
+      "state_reason": null,
+      "assignee": "mike-sl-ig",
+      "milestone": "Sprint 1 · 从设计到公网交付",
+      "labels": [
+        "type:文档",
+        "status:待办"
+      ],
+      "comments": 0,
+      "html_url": "https://github.com/mike-sl-ig/BookNest-dev/issues/6",
+      "updated_at": "2026-12-21T08:26:20Z"
+    }
+  ],
+  "note": "后端与前端已完成并关闭；设计/UML、构建脚本、部署、Wiki/报告继续推进。"
+}

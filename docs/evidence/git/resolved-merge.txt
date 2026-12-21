@@ -1,0 +1,17 @@
+$ git show --cc --stat 5ececb3
+commit 5ececb33307d7533e7d2cbfc9892a37fd97e6f5f
+Merge: 8f16c42 de399e4
+Author: 王家浩 <mike-sl-ig@users.noreply.github.com>
+Date:   Mon Dec 21 16:24:51 2026 +0800
+
+    merge: 合并我的借阅筛选与搜索功能
+    
+    冲突文件：static/index.html（我的借阅导航按钮同一行）。手动保留主分支的 aria-label 与功能分支的 title、aria-controls，并验证筛选、搜索、单测全部通过。作者：王家浩 2024214372
+
+ static/app.js     | 84 +++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ static/index.html |  2 +-
+ static/styles.css |  4 +++
+ 3 files changed, 87 insertions(+), 3 deletions(-)
+
+$ git grep -n "<<<<<<<\|=======\|>>>>>>>" -- static/index.html (expect exit 1 = no markers)
+exit: no conflict markers remain

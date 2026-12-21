@@ -1,0 +1,119 @@
+$ git log --graph --oneline --decorate --all
+*   5ececb3 (HEAD -> main, origin/main, origin/HEAD) merge: 合并我的借阅筛选与搜索功能
+|\  
+| * de399e4 (origin/feature/loan-history-filters, feature/loan-history-filters) feat: 我的借阅支持关键词搜索与状态筛选
+* | 8f16c42 fix: 为我的借阅导航补充可访问性标签
+|/  
+* ad9a6fb feat: 完成BookNest馆藏借阅管理响应式界面
+* 9bc8e99 fix: 修正种子图书简介与封面配色列顺序
+* 0879a4f feat: 提供可测试的HTTP JSON服务与权限路由
+* 97d8447 feat: 实现SQLite馆藏借阅收藏与统计服务
+* 0ca81f5 feat: 建立借阅领域策略与密码安全基础
+* d18e88d docs: 编写BookNest设计说明与实施计划
+* 61375bd Initial commit
+
+$ git log --format=fuller -n 12
+commit 5ececb33307d7533e7d2cbfc9892a37fd97e6f5f
+Merge: 8f16c42 de399e4
+Author:     王家浩 <mike-sl-ig@users.noreply.github.com>
+AuthorDate: Mon Dec 21 16:24:51 2026 +0800
+Commit:     王家浩 <mike-sl-ig@users.noreply.github.com>
+CommitDate: Mon Dec 21 16:24:51 2026 +0800
+
+    merge: 合并我的借阅筛选与搜索功能
+    
+    冲突文件：static/index.html（我的借阅导航按钮同一行）。手动保留主分支的 aria-label 与功能分支的 title、aria-controls，并验证筛选、搜索、单测全部通过。作者：王家浩 2024214372
+
+commit 8f16c42999f8b098713500908f554fcb5009e0a3
+Author:     王家浩 <mike-sl-ig@users.noreply.github.com>
+AuthorDate: Mon Dec 21 16:24:13 2026 +0800
+Commit:     王家浩 <mike-sl-ig@users.noreply.github.com>
+CommitDate: Mon Dec 21 16:24:13 2026 +0800
+
+    fix: 为我的借阅导航补充可访问性标签
+    
+    主分支并行完善导航语义，作者：王家浩 2024214372
+
+commit de399e43923bb6996bb806be130f068614a3a73f
+Author:     王家浩 <mike-sl-ig@users.noreply.github.com>
+AuthorDate: Mon Dec 21 16:24:07 2026 +0800
+Commit:     王家浩 <mike-sl-ig@users.noreply.github.com>
+CommitDate: Mon Dec 21 16:24:07 2026 +0800
+
+    feat: 我的借阅支持关键词搜索与状态筛选
+    
+    在借阅列表增加全部/在借中/已归还/已逾期筛选、书名作者ISBN搜索、结果计数与空状态。作者：王家浩 2024214372
+
+commit ad9a6fb30fdae4dca66ffa95a9d3240b675c5685
+Author:     王家浩 <mike-sl-ig@users.noreply.github.com>
+AuthorDate: Mon Dec 21 16:23:29 2026 +0800
+Commit:     王家浩 <mike-sl-ig@users.noreply.github.com>
+CommitDate: Mon Dec 21 16:23:29 2026 +0800
+
+    feat: 完成BookNest馆藏借阅管理响应式界面
+    
+    包含登录注册、馆藏检索筛选、收藏、借阅续借归还、管理后台与真实浏览器验收截图。作者：王家浩 2024214372
+
+commit 9bc8e9995688edfd93c1e80f3b360c53131c3783
+Author:     王家浩 <mike-sl-ig@users.noreply.github.com>
+AuthorDate: Mon Dec 21 16:23:28 2026 +0800
+Commit:     王家浩 <mike-sl-ig@users.noreply.github.com>
+CommitDate: Mon Dec 21 16:23:28 2026 +0800
+
+    fix: 修正种子图书简介与封面配色列顺序
+    
+    浏览器验收中发现卡片全部呈默认色，定位为种子插入时 description/cover_tone 互换；补充断言并重置开发库验证。作者：王家浩 2024214372
+
+commit 0879a4f0aebc750eb36f3652b2a0c520be3bf438
+Author:     王家浩 <mike-sl-ig@users.noreply.github.com>
+AuthorDate: Mon Dec 21 16:14:43 2026 +0800
+Commit:     王家浩 <mike-sl-ig@users.noreply.github.com>
+CommitDate: Mon Dec 21 16:14:43 2026 +0800
+
+    feat: 提供可测试的HTTP JSON服务与权限路由
+    
+    作者：王家浩 2024214372
+
+commit 97d844761b5cde1c1bce58ab67b6bdefb7e63b8a
+Author:     王家浩 <mike-sl-ig@users.noreply.github.com>
+AuthorDate: Mon Dec 21 16:13:53 2026 +0800
+Commit:     王家浩 <mike-sl-ig@users.noreply.github.com>
+CommitDate: Mon Dec 21 16:13:53 2026 +0800
+
+    feat: 实现SQLite馆藏借阅收藏与统计服务
+    
+    作者：王家浩 2024214372
+
+commit 0ca81f579b5131e20f94c6c8f24bf24b037d0014
+Author:     王家浩 <mike-sl-ig@users.noreply.github.com>
+AuthorDate: Mon Dec 21 16:13:53 2026 +0800
+Commit:     王家浩 <mike-sl-ig@users.noreply.github.com>
+CommitDate: Mon Dec 21 16:13:53 2026 +0800
+
+    feat: 建立借阅领域策略与密码安全基础
+    
+    作者：王家浩 2024214372
+
+commit d18e88de670f2a7cfbcb5c482a147688aa6ca288
+Author:     王家浩 <mike-sl-ig@users.noreply.github.com>
+AuthorDate: Mon Dec 21 16:12:32 2026 +0800
+Commit:     王家浩 <mike-sl-ig@users.noreply.github.com>
+CommitDate: Mon Dec 21 16:12:32 2026 +0800
+
+    docs: 编写BookNest设计说明与实施计划
+    
+    作者：王家浩 2024214372
+
+commit 61375bdcc24b0ad79746af9417c961eee35d7392
+Author:     Wang-j-hao <3315968860@qq.com>
+AuthorDate: Mon Dec 21 16:11:09 2026 +0800
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Dec 21 16:11:09 2026 +0800
+
+    Initial commit
+
+$ git branch -vv
+  feature/loan-history-filters de399e4 [origin/feature/loan-history-filters] feat: 我的借阅支持关键词搜索与状态筛选
+* main                         5ececb3 [origin/main] merge: 合并我的借阅筛选与搜索功能
+
+$ git show --no-patch --format="%H%nparents: %P%nauthor: %an <%ae>%nsubject: %s" 5ececb3
