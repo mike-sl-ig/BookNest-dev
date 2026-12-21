@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Runtime database (SQLite creates companion WAL/SHM files)
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Local tooling and secrets
+node_modules/
+.env
+playwright-report/
+test-results/

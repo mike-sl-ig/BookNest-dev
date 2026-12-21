@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BookNest 栖书 —— 一个温暖、简洁的校园图书借阅管理系统。">
+  <meta name="author" content="王家浩 2024214372">
+  <title>BookNest 栖书 · 图书借阅管理系统</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="boot-splash" class="boot-splash">
+    <div class="brand-mark brand-mark-lg" aria-hidden="true"><span data-icon="logo"></span></div>
+    <div class="boot-name">BookNest <span>栖书</span></div>
+    <div class="boot-line"><i></i></div>
+    <p>正在整理书架…</p>
+  </div>
+
+  <!-- 登录 / 注册 -->
+  <section id="auth-screen" class="auth-screen hidden" aria-label="登录与注册">
+    <div class="auth-showcase">
+      <div class="auth-orb auth-orb-one"></div>
+      <div class="auth-orb auth-orb-two"></div>
+      <div class="showcase-top">
+        <div class="brand brand-light">
+          <div class="brand-mark" aria-hidden="true"><span data-icon="logo"></span></div>
+          <div class="brand-copy"><strong>BookNest</strong><span>栖书 · 校园图书馆</span></div>
+        </div>
+        <span class="showcase-edition">EST. 2026</span>
+      </div>
+      <div class="auth-copy">
+        <span class="eyebrow eyebrow-light">CAMPUS LIBRARY · 校园阅读</span>
+        <h1>让每一本书，<br><em>找到它的读者。</em></h1>
+        <p>从发现一本好书，到按期归还、继续传阅。<br>让阅读在校园里，安静而有序地流动。</p>
+      </div>
+      <div class="showcase-shelf" aria-hidden="true">
+        <div class="shelf-glow"></div>
+        <div class="shelf-book shelf-book-one"><span>LITERATURE</span><strong>活着</strong><small>余 华</small></div>
+        <div class="shelf-book shelf-book-two"><span>SCI-FI</span><strong>三体</strong><small>刘慈欣</small></div>
+        <div class="shelf-book shelf-book-three"><span>SCIENCE</span><strong>时间简史</strong><small>史蒂芬·霍金</small></div>
+        <div class="shelf-line"></div>
+        <div class="shelf-caption"><span></span>把好书，传递给下一位读者</div>
+      </div>
+      <div class="showcase-foot">
+        <span>重庆邮电大学 · 软件工程学院</span>
+        <span>王家浩 · 2024214372 · 实验2 DevCloud</span>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-box">
+        <div class="auth-mobile-brand">
+          <div class="brand-mark" aria-hidden="true"><span data-icon="logo"></span></div>
+          <strong>BookNest</strong>
+        </div>
+        <div class="auth-heading">
+          <span class="eyebrow">WELCOME TO BOOKNEST</span>
+          <h2 id="auth-title">欢迎回来</h2>
+          <p id="auth-subtitle">登录你的读者账户，继续未读完的故事。</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="账户操作">
+          <button type="button" class="auth-tab is-active" id="tab-login" data-action="auth-mode" data-mode="login" role="tab" aria-selected="true">登录</button>
+          <button type="button" class="auth-tab" id="tab-register" data-action="auth-mode" data-mode="register" role="tab" aria-selected="false">注册新账户</button>
+        </div>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <label class="field">
+            <span class="field-label">学号 <b>*</b></span>
+            <span class="input-wrap"><span class="input-icon" data-icon="idcard"></span><input id="login-student" name="student_id" type="text" inputmode="numeric" autocomplete="username" placeholder="请输入学号" required></span>
+          </label>
+          <label class="field">
+            <span class="field-label">密码 <b>*</b></span>
+            <span class="input-wrap"><span class="input-icon" data-icon="lock"></span><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required><button type="button" class="reveal-btn" data-action="toggle-password" data-target="login-password" aria-label="显示或隐藏密码"><span data-icon="eye"></span></button></span>
+          </label>
+          <p id="login-error" class="form-error hidden" role="alert"></p>
+          <button type="submit" id="login-submit" class="btn btn-primary btn-auth"><span>进入 BookNest</span><span data-icon="arrow-right"></span></button>
+        </form>
+
+        <form id="register-form" class="auth-form hidden" novalidate>
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">姓名 <b>*</b></span>
+              <span class="input-wrap"><span class="input-icon" data-icon="user"></span><input id="register-name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="真实姓名" required></span>
+            </label>
+            <label class="field">
+              <span class="field-label">学号 <b>*</b></span>
+              <span class="input-wrap"><span class="input-icon" data-icon="idcard"></span><input id="register-student" name="student_id" type="text" inputmode="numeric" autocomplete="username" maxlength="20" placeholder="6–20 位数字" required></span>
+            </label>
+          </div>
+          <label class="field">
+            <span class="field-label">设置密码 <b>*</b></span>
+            <span class="input-wrap"><span class="input-icon" data-icon="lock"></span><input id="register-password" name="password" type="password" autocomplete="new-password" maxlength="64" placeholder="至少 8 位，同时包含字母和数字" required><button type="button" class="reveal-btn" data-action="toggle-password" data-target="register-password" aria-label="显示或隐藏密码"><span data-icon="eye"></span></button></span>
+          </label>
+          <label class="field">
+            <span class="field-label">确认密码 <b>*</b></span>
+            <span class="input-wrap"><span class="input-icon" data-icon="shield"></span><input id="register-confirm" name="confirm_password" type="password" autocomplete="new-password" maxlength="64" placeholder="请再次输入密码" required></span>
+          </label>
+          <p class="field-hint"><span data-icon="sparkle"></span>注册即可成为读者，可借阅、续借与收藏图书。</p>
+          <p id="register-error" class="form-error hidden" role="alert"></p>
+          <button type="submit" id="register-submit" class="btn btn-primary btn-auth"><span>创建我的读者账户</span><span data-icon="arrow-right"></span></button>
+        </form>
+
+        <div id="demo-box" class="demo-box">
+          <div class="demo-head"><span class="demo-dot"></span><strong>课程演示通道</strong><span>一键填入账号</span></div>
+          <div class="demo-actions">
+            <button type="button" class="demo-btn" data-action="fill-demo" data-role="admin"><span class="demo-avatar">王</span><span><strong>管理员 · 王家浩</strong><small>2024214372 · 馆藏运营</small></span></button>
+            <button type="button" class="demo-btn" data-action="fill-demo" data-role="reader"><span class="demo-avatar demo-avatar-reader">读</span><span><strong>示例读者</strong><small>2024000001 · 借阅体验</small></span></button>
+          </div>
+        </div>
+        <p class="auth-footnote">BookNest · 实验2 DevCloud 课程实践　|　作者：王家浩　2024214372</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 已登录应用壳 -->
+  <div id="shell" class="shell hidden">
+    <aside class="sidebar">
+      <div class="brand brand-side">
+        <div class="brand-mark" aria-hidden="true"><span data-icon="logo"></span></div>
+        <div class="brand-copy"><strong>BookNest</strong><span>栖书 · 借阅管理</span></div>
+      </div>
+
+      <div class="sidebar-label">阅读空间</div>
+      <nav id="main-nav" class="main-nav" aria-label="主导航">
+        <button type="button" class="nav-item is-active" data-view="catalog"><span data-icon="library"></span><span class="nav-text">探索馆藏</span><span class="nav-glint"></span></button>
+        <button type="button" class="nav-item" data-view="loans" title="查看借阅记录与到期提醒"><span data-icon="bookOpen"></span><span class="nav-text">我的借阅</span><span class="nav-count" id="nav-loan-count" hidden></span></button>
+        <button type="button" class="nav-item" data-view="favorites"><span data-icon="heart"></span><span class="nav-text">我的收藏</span><span class="nav-count nav-count-soft" id="nav-fav-count" hidden></span></button>
+        <div class="nav-sep"></div>
+        <div class="sidebar-label sidebar-label-inner">馆藏运营</div>
+        <button type="button" class="nav-item" data-view="admin" data-admin-only><span data-icon="sliders"></span><span class="nav-text">图书管理</span><span class="nav-admin-tag">ADMIN</span></button>
+      </nav>
+
+      <div class="sidebar-rule">
+        <div class="rule-icon"><span data-icon="clock"></span></div>
+        <div><span>借阅规则</span><strong>每次 30 天 · 可续借 1 次</strong><small id="sidebar-rule-detail">每次续借延长 15 天</small></div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-user" aria-label="当前登录用户">
+          <div class="avatar" id="sidebar-avatar">王</div>
+          <div class="sidebar-user-copy"><strong id="sidebar-name">王家浩</strong><span id="sidebar-meta">2024214372 · 管理员</span></div>
+          <button type="button" class="icon-btn sidebar-logout" data-action="logout" title="退出登录" aria-label="退出登录"><span data-icon="logout"></span></button>
+        </div>
+        <p class="sidebar-credit">实验2 DevCloud · 王家浩 2024214372</p>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-location"><span class="location-dot"></span><span id="topbar-section">馆藏发现</span><span class="topbar-slash">/</span><span class="topbar-muted">BookNest Library</span></div>
+        <div class="topbar-right">
+          <span class="date-chip"><span data-icon="calendar"></span><span id="today-label"></span></span>
+          <span class="topbar-divider"></span>
+          <div class="topbar-user"><div class="avatar avatar-sm" id="topbar-avatar">王</div><div><strong id="topbar-name">王家浩</strong><span id="topbar-role">管理员 · 2024214372</span></div></div>
+        </div>
+      </header>
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
