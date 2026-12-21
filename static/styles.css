@@ -442,6 +442,10 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .summary-dot.orange { background: #de9552; }
 .summary-dot.rose { background: #d77867; }
 .summary-dot.muted { background: #aaa899; }
+.loan-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 15px; }
+.loan-search { flex: 1 1 300px; max-width: 390px; }
+.loan-filter-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.loan-toolbar .count-pill { margin-left: auto; }
 .loan-list { display: flex; flex-direction: column; gap: 12px; }
 .loan-card { position: relative; display: flex; gap: 17px; align-items: stretch; padding: 16px 18px; overflow: hidden; border: 1px solid #e8dece; border-radius: 17px; background: #fffdf8; box-shadow: var(--shadow-sm); animation: card-in .32s ease both; }
 .loan-card::before { content: ""; position: absolute; left: 0; top: 17px; bottom: 17px; width: 3px; border-radius: 0 3px 3px 0; background: #c8d9d1; }

@@ -70,7 +70,9 @@
     view: "catalog",
     catalog: { q: "", category: null, availability: "", sort: "curated" },
     adminSearch: "",
-    adminIncludeArchived: false
+    adminIncludeArchived: false,
+    loanFilter: "all",
+    loanSearch: ""
   };
 
   const TONES = [
@@ -446,13 +448,68 @@
     </article>`;
   }
 
+  const LOAN_FILTERS = [
+    { key: "all", label: "全部" },
+    { key: "active", label: "在借中" },
+    { key: "returned", label: "已归还" },
+    { key: "overdue", label: "已逾期" }
+  ];
+
+  function filteredLoans() {
+    const keyword = state.loanSearch.trim().toLowerCase();
+    return state.myLoans.filter((loan) => {
+      if (state.loanFilter === "active" && loan.state === "returned") return false;
+      if (state.loanFilter === "returned" && loan.state !== "returned") return false;
+      if (state.loanFilter === "overdue" && loan.state !== "overdue") return false;
+      if (!keyword) return true;
+      return [loan.book_title, loan.book_author, loan.book_isbn, loan.category_name]
+        .some((value) => String(value || "").toLowerCase().includes(keyword));
+    });
+  }
+
+  function loanResultsHTML(loans) {
+    if (!loans.length) {
+      return emptyState({
+        iconName: "search",
+        title: "没有符合条件的借阅记录",
+        text: "换一个关键词或筛选条件，再看看你的其他阅读记录。",
+        action: '<button type="button" class="btn btn-ghost btn-sm" data-action="reset-loan-filters">重置筛选</button>'
+      });
+    }
+    return `<div class="loan-list">${loans.map(loanCardHTML).join("")}</div>`;
+  }
+
+  function renderLoanResults() {
+    const container = $("#loan-results");
+    if (!container) return;
+    const filtered = filteredLoans();
+    container.innerHTML = loanResultsHTML(filtered);
+    const count = $("#loan-result-count");
+    if (count) count.innerHTML = `显示 <strong>${filtered.length}</strong> / ${state.myLoans.length} 条`;
+    const clear = $("#loan-search-clear");
+    if (clear) clear.classList.toggle("hidden", !state.loanSearch);
+    $$("[data-action='filter-loans']").forEach((chip) => {
+      const active = chip.dataset.filter === state.loanFilter;
+      chip.classList.toggle("is-active", active);
+      chip.setAttribute("aria-pressed", String(active));
+    });
+  }
+
   function renderLoans() {
     const mine = state.myLoans;
     const active = mine.filter((loan) => loan.state !== "returned");
     const overdue = mine.filter((loan) => loan.state === "overdue");
     const returned = mine.filter((loan) => loan.state === "returned");
+    const counts = { all: mine.length, active: active.length, returned: returned.length, overdue: overdue.length };
+    const filtered = filteredLoans();
+    const filterChips = LOAN_FILTERS.map(({ key, label }) => `<button type="button" class="chip ${state.loanFilter === key ? "is-active" : ""}" data-action="filter-loans" data-filter="${key}" aria-pressed="${state.loanFilter === key ? "true" : "false"}">${label} <span class="chip-count">${counts[key]}</span></button>`).join("");
     const body = mine.length
-      ? `<div class="loan-list">${mine.map(loanCardHTML).join("")}</div>`
+      ? `<div class="loan-toolbar">
+          <div class="search-box loan-search">${icon("search", 18)}<input id="loan-search" type="search" value="${esc(state.loanSearch)}" placeholder="搜索我的借阅：书名、作者或 ISBN…" autocomplete="off" aria-label="搜索我的借阅"><button type="button" class="search-clear ${state.loanSearch ? "" : "hidden"}" id="loan-search-clear" data-action="clear-loan-search" aria-label="清空借阅搜索">${icon("x", 15)}</button></div>
+          <div class="loan-filter-chips" role="group" aria-label="按借阅状态筛选">${filterChips}</div>
+          <span class="count-pill" id="loan-result-count">显示 <strong>${filtered.length}</strong> / ${mine.length} 条</span>
+        </div>
+        <div id="loan-results">${loanResultsHTML(filtered)}</div>`
       : emptyState({ iconName: "bookOpen", title: "书架还在等你的第一本书", text: "去馆藏里逛逛吧，把想读的书借回来，开启一段新的阅读旅程。", action: '<button type="button" class="btn btn-primary btn-lg" data-view="catalog">去发现好书</button>' });
     return `<section class="page-head">
         <div><span class="eyebrow">MY READING · 阅读足迹</span><h1>我的借阅</h1><p>在这里查看每一本在借图书的到期日，按需续借，并在读完后及时归还。</p></div>
@@ -905,6 +962,25 @@
       renderCurrentView();
       const search = $("#catalog-search");
       if (search) search.focus();
+      return;
+    }
+    if (action === "filter-loans") {
+      state.loanFilter = button.dataset.filter || "all";
+      renderCurrentView();
+      return;
+    }
+    if (action === "reset-loan-filters") {
+      state.loanFilter = "all";
+      state.loanSearch = "";
+      renderCurrentView();
+      return;
+    }
+    if (action === "clear-loan-search") {
+      state.loanSearch = "";
+      renderCurrentView();
+      const search = $("#loan-search");
+      if (search) search.focus();
+      return;
     }
   }
 
@@ -976,6 +1052,10 @@
       if (target.id === "admin-search") {
         state.adminSearch = target.value;
         renderAdminRows();
+      }
+      if (target.id === "loan-search") {
+        state.loanSearch = target.value;
+        renderLoanResults();
       }
       if (target.closest(".auth-form")) {
         const form = target.closest(".auth-form");
