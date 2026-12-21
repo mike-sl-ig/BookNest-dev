@@ -17,6 +17,8 @@ from .database import connect, init_db
 from .domain import (
     LOAN_PERIOD_DAYS,
     MAX_ACTIVE_LOANS,
+    MAX_RENEWALS,
+    RENEW_PERIOD_DAYS,
     STATE_LABELS,
     PolicyError,
     compute_due_date,
@@ -227,6 +229,16 @@ class LibraryService:
                 (now_iso,),
             ).fetchone()
             return dict(row)
+
+    @staticmethod
+    def policy() -> dict[str, int]:
+        """向前端公开的借阅规则，与领域常量保持同一来源。"""
+        return {
+            "loan_days": LOAN_PERIOD_DAYS,
+            "renew_days": RENEW_PERIOD_DAYS,
+            "max_renewals": MAX_RENEWALS,
+            "max_active_loans": MAX_ACTIVE_LOANS,
+        }
 
     def list_books(
         self,
@@ -558,11 +570,7 @@ class LibraryService:
                 (now_iso,),
             ).fetchone()
             result = dict(row)
-            result["policy"] = {
-                "loan_days": LOAN_PERIOD_DAYS,
-                "max_renewals": 1,
-                "max_active_loans": MAX_ACTIVE_LOANS,
-            }
+            result["policy"] = self.policy()
             return result
 
     # ------------------------------------------------------------------ 收藏
