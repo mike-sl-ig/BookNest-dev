@@ -1,0 +1,56 @@
+BookNest · 构建自检
+Python 3.11.9 · Windows-10-10.0.26300-SP0 · workspace=BookNest-dev
+
+[compile-python] 检查 15 个 Python 源文件
+OK 所有 Python 源文件语法有效
+
+$ C:\Users\ROG\AppData\Roaming\cn.org.hermesagent.desktop\runtime\hermes-home\node\node.EXE --check static/app.js
+
+[check-javascript] exit_code=0
+
+$ C:\Users\ROG\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\python.exe -X utf8 -m unittest discover -s tests -v
+test_all_states_have_chinese_labels (test_domain.DomainPolicyTests.test_all_states_have_chinese_labels) ... ok
+test_due_date_handles_leap_year_and_daylight_free_utc (test_domain.DomainPolicyTests.test_due_date_handles_leap_year_and_daylight_free_utc) ... ok
+test_due_date_is_thirty_days_after_borrow_instant (test_domain.DomainPolicyTests.test_due_date_is_thirty_days_after_borrow_instant) ... ok
+test_naive_datetime_and_nonpositive_days_are_rejected (test_domain.DomainPolicyTests.test_naive_datetime_and_nonpositive_days_are_rejected) ... ok
+test_renew_extends_from_existing_due_date (test_domain.DomainPolicyTests.test_renew_extends_from_existing_due_date) ... ok
+test_renewal_allowed_once_before_due (test_domain.DomainPolicyTests.test_renewal_allowed_once_before_due) ... ok
+test_renewal_rejected_after_one_renewal (test_domain.DomainPolicyTests.test_renewal_rejected_after_one_renewal) ... ok
+test_renewal_rejected_when_overdue_or_returned (test_domain.DomainPolicyTests.test_renewal_rejected_when_overdue_or_returned) ... ok
+test_state_machine_boundaries (test_domain.DomainPolicyTests.test_state_machine_boundaries) ... ok
+test_admin_catalog_mutation_and_favorites_via_http (test_http_api.HttpApiTests.test_admin_catalog_mutation_and_favorites_via_http) ... ok
+test_borrow_renew_return_over_real_http (test_http_api.HttpApiTests.test_borrow_renew_return_over_real_http) ... ok
+test_catalog_filters_search_and_overview (test_http_api.HttpApiTests.test_catalog_filters_search_and_overview) ... ok
+test_health_static_and_security_headers (test_http_api.HttpApiTests.test_health_static_and_security_headers) ... ok
+test_invalid_json_and_path_traversal_are_rejected (test_http_api.HttpApiTests.test_invalid_json_and_path_traversal_are_rejected) ... ok
+test_login_wrong_password_and_auth_me (test_http_api.HttpApiTests.test_login_wrong_password_and_auth_me) ... ok
+test_register_auto_login_duplicate_and_logout (test_http_api.HttpApiTests.test_register_auto_login_duplicate_and_logout) ... ok
+test_unauthenticated_and_role_authorization (test_http_api.HttpApiTests.test_unauthenticated_and_role_authorization) ... ok
+test_correct_password_verifies_and_wrong_password_fails (test_security.SecurityTests.test_correct_password_verifies_and_wrong_password_fails) ... ok
+test_hash_is_salted_and_not_plaintext (test_security.SecurityTests.test_hash_is_salted_and_not_plaintext) ... ok
+test_session_tokens_are_random_and_digested (test_security.SecurityTests.test_session_tokens_are_random_and_digested) ... ok
+test_admin_book_lifecycle_and_archive_visibility (test_service.ServiceTestCase.test_admin_book_lifecycle_and_archive_visibility) ... ok
+test_admin_cannot_reduce_copies_below_active_loans (test_service.ServiceTestCase.test_admin_cannot_reduce_copies_below_active_loans) ... ok
+test_admin_statistics_and_all_loans (test_service.ServiceTestCase.test_admin_statistics_and_all_loans) ... ok
+test_book_validation_rejects_bad_isbn_year_and_tone (test_service.ServiceTestCase.test_book_validation_rejects_bad_isbn_year_and_tone) ... ok
+test_borrow_limit_is_five_distinct_active_loans (test_service.ServiceTestCase.test_borrow_limit_is_five_distinct_active_loans) ... ok
+test_borrow_renew_return_full_flow (test_service.ServiceTestCase.test_borrow_renew_return_full_flow) ... ok
+test_data_survives_service_restart_without_reseeding (test_service.ServiceTestCase.test_data_survives_service_restart_without_reseeding) ... ok
+test_duplicate_borrow_does_not_double_decrement (test_service.ServiceTestCase.test_duplicate_borrow_does_not_double_decrement) ... ok
+test_favorites_are_many_to_many_and_idempotent (test_service.ServiceTestCase.test_favorites_are_many_to_many_and_idempotent) ... ok
+test_loan_ownership_and_admin_return_override (test_service.ServiceTestCase.test_loan_ownership_and_admin_return_override) ... ok
+test_out_of_stock_and_wait_for_return (test_service.ServiceTestCase.test_out_of_stock_and_wait_for_return) ... ok
+test_overdue_derivation_blocks_renewal_but_allows_return (test_service.ServiceTestCase.test_overdue_derivation_blocks_renewal_but_allows_return) ... ok
+test_register_session_expiry_and_logout (test_service.ServiceTestCase.test_register_session_expiry_and_logout) ... ok
+test_registration_validation_and_duplicate (test_service.ServiceTestCase.test_registration_validation_and_duplicate) ... ok
+test_role_permissions_on_management_endpoints (test_service.ServiceTestCase.test_role_permissions_on_management_endpoints) ... ok
+test_seed_is_complete_and_credentials_verified (test_service.ServiceTestCase.test_seed_is_complete_and_credentials_verified) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 7.708s
+
+OK
+[unittest] exit_code=0
+OK unittest：36 项通过
+OK 关键文件与 UML 证据完整（14 项）
+OK 构建产物：dist\booknest-1.0.0.zip · 63766 bytes · 15 个文件

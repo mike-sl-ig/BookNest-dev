@@ -1,0 +1,2 @@
+# BookNest 后端仅使用 Python 3.11+ 标准库（http.server、sqlite3、hashlib 等）。
+# 运行与构建无需安装任何第三方 Python 包；requirements.txt 保留用于说明运行依赖为空。

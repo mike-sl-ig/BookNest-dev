@@ -1,0 +1,143 @@
+{
+  "project": "BookNest 图书借阅管理系统",
+  "author": "王家浩",
+  "student_id": "2024214372",
+  "built_at_utc": "2026-12-21T08:33:59Z",
+  "duration_seconds": 8.16,
+  "python_version": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "exit_code": 0,
+  "tests_run": 36,
+  "tests_passed": 36,
+  "steps": [
+    {
+      "name": "compile-python",
+      "command": [
+        "builtin compile()"
+      ],
+      "exit_code": 0,
+      "files": 15
+    },
+    {
+      "name": "check-javascript",
+      "command": [
+        "C:\\Users\\ROG\\AppData\\Roaming\\cn.org.hermesagent.desktop\\runtime\\hermes-home\\node\\node.EXE",
+        "--check",
+        "static/app.js"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "unittest",
+      "command": [
+        "C:\\Users\\ROG\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "verify-artifacts",
+      "command": [
+        "required-files",
+        "png-signature"
+      ],
+      "exit_code": 0,
+      "files": 14
+    },
+    {
+      "name": "package-zip",
+      "command": [
+        "zipfile",
+        "dist\\booknest-1.0.0.zip"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "artifacts": {
+    "run.py": {
+      "bytes": 1214,
+      "sha256": "a8ecc8b284d2d61f4faad1953f8d77a65f4e2707bd66c0b1e688dc2086d2c7d0"
+    },
+    "app/server.py": {
+      "bytes": 14378,
+      "sha256": "3fc9130bac38d29276ea271f9038b23ae8d45c43b5c3539825d3fa7f9120bfce"
+    },
+    "app/service.py": {
+      "bytes": 28493,
+      "sha256": "9d5dc07c4efd10af7cdbc0400d5fc018e9aa94991932797515723388f2f095fc"
+    },
+    "app/domain.py": {
+      "bytes": 2982,
+      "sha256": "3d0d54a970f0af4b05b84173739640067f5e7f394313dba59180dd46b2276ad2"
+    },
+    "static/index.html": {
+      "bytes": 11160,
+      "sha256": "9043a93dd7fb0cdf3ae1efa34e740365c2674aff486c112cf334de154438dc93"
+    },
+    "static/styles.css": {
+      "bytes": 58383,
+      "sha256": "3d8dccfb2cb2ba7618770b913a8d73c027a2373d1e9a19908df52ea9ebbe34e6"
+    },
+    "static/app.js": {
+      "bytes": 62967,
+      "sha256": "84d8d7b0464d479915e8429f004457305a3bf2995ce1b8bf935e9d0d2687e92d"
+    },
+    "static/favicon.svg": {
+      "bytes": 839,
+      "sha256": "1c5e6143e3d519f9264847d110aaebaa1fccc65f9fe0dd7c259041a5d644262a"
+    },
+    "docs/uml/use-case.png": {
+      "bytes": 397116,
+      "sha256": "eda14a8e370c6abe68e77929681b5f24af8f369003e4e8fc1e18f4d89dfb9c73"
+    },
+    "docs/uml/class-diagram.png": {
+      "bytes": 507942,
+      "sha256": "b9ab98841bc205181ce264288b80644315bf8e5c7e5f9b9012c2d80296d8be94"
+    },
+    "docs/uml/state-diagram.png": {
+      "bytes": 460894,
+      "sha256": "1f75d7a24e6376067acc51a2abd38c5e66be0250b911548f7e6da065a9b147d6"
+    },
+    "docs/uml/use-case.svg": {
+      "bytes": 15740,
+      "sha256": "c5ba95a89aa3172ecd449a855c5e197375be399e360bd1cea9e491c1cea22e32"
+    },
+    "docs/uml/class-diagram.svg": {
+      "bytes": 20032,
+      "sha256": "b382b3b48f34ed165341b954ae23574286622fc1cc332d2f6d03ecdce70e5e9d"
+    },
+    "docs/uml/state-diagram.svg": {
+      "bytes": 16246,
+      "sha256": "91ec28278ddc04da23505574a83c0ea83d1aa1d2bc32a2214b6e13746ea5155b"
+    }
+  },
+  "package": {
+    "path": "dist/booknest-1.0.0.zip",
+    "bytes": 63766,
+    "sha256": "aafd3086a9d1db7859c7f2c4e67198b83c59acb47d8a5f5d3413aed01bcb2421",
+    "members": [
+      "app/__init__.py",
+      "app/database.py",
+      "app/domain.py",
+      "app/security.py",
+      "app/seed.py",
+      "app/server.py",
+      "app/service.py",
+      "static/app.js",
+      "static/favicon.svg",
+      "static/index.html",
+      "static/styles.css",
+      "scripts/build_check.py",
+      "run.py",
+      "README.md",
+      "requirements.txt"
+    ]
+  }
+}
