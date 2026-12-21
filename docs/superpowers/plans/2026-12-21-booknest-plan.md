@@ -59,7 +59,7 @@
 
 - [ ] 推送完整代码与 UML/截图到 GitHub；若令牌具备 workflow 权限则启用 Actions，否则记录权限限制并用可复现的本地构建脚本。
 - [ ] 启动生产进程监听 `127.0.0.1:8765`（持久化数据库为 `data/booknest.db`）；运行 `python scripts/build_check.py`。
-- [ ] 启动公网 HTTPS 临时隧道（原计划 Cloudflare Quick Tunnel 返回 429，实际改用 Serveo SSH 反向隧道），保存公网 URL；从公网返回 200 健康检查和页面标题。
+- [ ] 启动公网 HTTPS 临时隧道（Cloudflare Quick Tunnel 两次 429；Serveo 匿名隧道完成首次全流程验收，10 分钟过期后切换 Tunnelmole 并复核），保存当前/历史公网 URL；从公网返回 200 健康检查和页面标题。
 - [ ] 用公网地址完成借阅/归还的浏览器验证并截图，确认写入数据库，报告注明临时隧道性质。
 
 ### Task 7: 证据、报告与最终核验

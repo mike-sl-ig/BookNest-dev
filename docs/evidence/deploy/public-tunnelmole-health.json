@@ -1,0 +1,37 @@
+{
+  "tested_at_utc": "2026-12-21T08:55:16+00:00",
+  "public_base_url": "https://szl43g-ip-125-86-165-170.tunnelmole.net",
+  "provider": "Tunnelmole free HTTPS tunnel -> local http://127.0.0.1:8877",
+  "note": "当前在线入口。此前 Serveo 匿名隧道完成过完整借阅/归还验收，但该匿名地址 10 分钟后自动过期，因此切换 Tunnelmole；本文件证明新地址健康、页面可正常加载且经真实浏览器登录后数据一致（只读检查，未再修改业务数据）。",
+  "health": {
+    "request": "GET /api/health",
+    "status_code": 200,
+    "elapsed_seconds": 0.944,
+    "selected_headers": {
+      "Server": "nginx",
+      "Content-Type": "application/json; charset=utf-8",
+      "Content-Length": "113",
+      "Cache-Control": "no-store",
+      "Date": "Mon, 21 Dec 2026 08:55:19 GMT",
+      "X-Powered-By": "Express",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "same-origin"
+    },
+    "body": {
+      "status": "ok",
+      "service": "BookNest",
+      "version": "1.0.0",
+      "time": "2026-12-21T08:55:15+00:00",
+      "database": "persistent"
+    }
+  },
+  "index": {
+    "request": "GET /",
+    "status_code": 200,
+    "bytes": 11160,
+    "title_present": true,
+    "author_meta_present": true
+  },
+  "tunnel_note": "免费临时隧道不等同于生产 SLA，进程/网络断开或免费期限到期后地址失效。"
+}

@@ -7,7 +7,7 @@
 
 [项目仓库](https://github.com/mike-sl-ig/BookNest-dev) · [Sprint 1 工作项](https://github.com/mike-sl-ig/BookNest-dev/milestone/1) · [UML 图集](docs/uml/README.md) · [真实界面截图](docs/evidence/screenshots) · [系统设计说明](wiki/系统设计说明.md) · [开发记录](wiki/开发记录.md)
 
-> **公网验收地址**：<https://ff007440bfe324d2-125-86-165-170.serveousercontent.com> （**Serveo 临时 HTTPS 反向隧道**；免费浏览器入口可能先出现 Serveo 提示页，点击 “Continue to Site” 即可进入 BookNest。若隧道已回收，请按下方“运行”在本机启动，限制说明见实验报告。）
+> **公网验收地址（报告成稿时在线）**：<https://szl43g-ip-125-86-165-170.tunnelmole.net> （**Tunnelmole 免费临时 HTTPS 隧道**，真实浏览器可直接进入 BookNest。此前首次公网全流程验收使用 Serveo 匿名 HTTPS 隧道，10 分钟自动过期后已迁移；两者均为临时地址，若已回收请按下方“运行”在本机启动，限制说明见实验报告。）
 
 ![BookNest 馆藏发现](docs/evidence/screenshots/22-catalog-final.png)
 
@@ -42,7 +42,7 @@
 | 测试 | `unittest` 36 项；Playwright Core + Microsoft Edge 无头浏览器端到端 |
 | 版本控制 | Git 2.54、GitHub 公共仓库 `mike-sl-ig/BookNest-dev` |
 | 项目管理 | GitHub Issues + Sprint 1 Milestone + 类型/状态标签 + 指派 |
-| 构建/部署 | `scripts/build_check.py` 零依赖自检与 ZIP；Serveo SSH 反向隧道公网 HTTPS |
+| 构建/部署 | `scripts/build_check.py` 零依赖自检与 ZIP；Tunnelmole / Serveo 免费临时 HTTPS 隧道 |
 
 ## 快速开始
 
@@ -222,7 +222,7 @@ python -X utf8 scripts/build_check.py
 
 ## 公网部署说明
 
-验证环境使用本机持久化 SQLite 实例 + **Serveo 免费 SSH 反向隧道**将 `http://127.0.0.1:8877` 映射为 HTTPS 公网地址 `https://ff007440bfe324d2-125-86-165-170.serveousercontent.com`。最初准备的 Cloudflare Quick Tunnel 在申请时返回 429，故改用可用的 Serveo；免费隧道在真实浏览器首次访问时可能显示服务商的 “Continue to Site” 提示页，点击后进入 BookNest。该方式是实验要求允许的临时公网方案，不等同于生产级 SLA：仅在本机服务与隧道进程存活时有效，地址可能回收；报告明确注明。生产部署可把同一仓库放到任意云主机/容器：
+验证环境使用本机持久化 SQLite 实例，通过免费临时 HTTPS 隧道映射 `http://127.0.0.1:8877`。Cloudflare Quick Tunnel 两次申请均返回 429；随后采用 **Serveo 匿名 SSH 反向隧道** `https://ff007440bfe324d2-125-86-165-170.serveousercontent.com` 完成首次公网全流程验收（免费浏览器首次出现 “Continue to Site” 提示，点击后进入）。Serveo 匿名隧道在约 10 分钟后提示过期，因此切换至 **Tunnelmole**，报告成稿时在线入口为 **https://szl43g-ip-125-86-165-170.tunnelmole.net**；已重新确认公网 `/api/health` 返回 200 与 `service=BookNest`、首页 200，并在真实无头 Edge 登录既有验收读者，馆藏 17 本、“我的借阅”显示已归还《百年孤独》，无 console error。Tunnelmole 为只读复核，避免再次写入业务数据；完整借阅/归还库存回补证据保留于首次 Serveo 公网验收（`public-browser-result.json` 与 public-01…05 截图）。Tunnelmole 证据为 `public-tunnelmole-health.json`、`public-tunnelmole-check.json`、`tunnelmole-live-reader.png`。这些都是实验要求允许的临时公网方案，不等同于生产级 SLA：仅在本机服务与隧道进程存活时有效，地址可能回收；报告明确注明。生产部署可把同一仓库放到任意云主机/容器：
 
 ```bash
 BOOKNEST_DB=/var/lib/booknest/booknest.db HOST=0.0.0.0 PORT=8877 python3 run.py

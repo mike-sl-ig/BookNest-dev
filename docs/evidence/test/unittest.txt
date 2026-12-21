@@ -36,6 +36,6 @@ test_role_permissions_on_management_endpoints (test_service.ServiceTestCase.test
 test_seed_is_complete_and_credentials_verified (test_service.ServiceTestCase.test_seed_is_complete_and_credentials_verified) ... ok
 
 ----------------------------------------------------------------------
-Ran 36 tests in 7.785s
+Ran 36 tests in 7.880s
 
 OK

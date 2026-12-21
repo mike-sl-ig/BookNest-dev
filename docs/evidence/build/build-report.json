@@ -2,8 +2,8 @@
   "project": "BookNest 图书借阅管理系统",
   "author": "王家浩",
   "student_id": "2024214372",
-  "built_at_utc": "2026-12-21T08:43:11Z",
-  "duration_seconds": 8.17,
+  "built_at_utc": "2026-12-21T08:57:37Z",
+  "duration_seconds": 8.22,
   "python_version": "3.11.9",
   "platform": "Windows-10-10.0.26300-SP0",
   "exit_code": 0,
@@ -120,8 +120,8 @@
   },
   "package": {
     "path": "dist/booknest-1.0.0.zip",
-    "bytes": 64095,
-    "sha256": "a2b93e3b6071145bb2d221e4a8b22be8aac881a885a523c9b6337f7495605cb1",
+    "bytes": 64419,
+    "sha256": "c3e70c1a019f383db15b1386ba2ae5ef58c3fb570d7524076e1e1796740f8cd9",
     "members": [
       "app/__init__.py",
       "app/database.py",

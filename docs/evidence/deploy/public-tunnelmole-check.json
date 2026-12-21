@@ -1,0 +1,23 @@
+{
+  "tested_at": "2026-12-21T08:55:05.914Z",
+  "public_base_url": "https://szl43g-ip-125-86-165-170.tunnelmole.net",
+  "provider": "Tunnelmole free HTTPS tunnel -> local http://127.0.0.1:8877",
+  "note": "Serveo anonymous tunnel expired after 10 minutes; Tunnelmole replacement URL checked read-only via real browser (login as existing acceptance reader, catalog 17 cards, my loans shows returned 百年孤独 record, no console errors). The full borrow/return public acceptance was performed on the earlier Serveo HTTPS URL and stored in public-browser-result.json.",
+  "checks": {
+    "http_status": 200,
+    "title": "我的借阅 · BookNest 栖书",
+    "login_identity": "2024214379 · 读者",
+    "catalog_cards": 17,
+    "my_loans_rows": 1,
+    "loan_badge": "已归还",
+    "health": {
+      "status": "ok",
+      "service": "BookNest",
+      "version": "1.0.0",
+      "time": "2026-12-21T08:55:05+00:00",
+      "database": "persistent"
+    },
+    "console_errors": []
+  },
+  "screenshot": "tunnelmole-live-reader.png"
+}
