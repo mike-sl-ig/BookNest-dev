@@ -1,0 +1,78 @@
+{
+  "tested_at": "2026-12-21T08:41:56.539Z",
+  "public_base_url": "https://ff007440bfe324d2-125-86-165-170.serveousercontent.com",
+  "browser": "Microsoft Edge (Playwright Core headless)",
+  "viewport": "1440x1000",
+  "account": {
+    "name": "课程验收读者",
+    "student_id": "2024214379",
+    "role": "reader",
+    "note": "通过注册功能创建的真实测试读者"
+  },
+  "steps": [
+    {
+      "name": "serveo_free_tunnel_browser_warning",
+      "detail": {
+        "title": "Serveo - Warning",
+        "action": "click Continue to Site (temporary tunnel provider notice, not BookNest page)"
+      }
+    },
+    {
+      "name": "public_index_loaded",
+      "detail": {
+        "url": "https://ff007440bfe324d2-125-86-165-170.serveousercontent.com/",
+        "title": "登录 · BookNest 栖书"
+      }
+    },
+    {
+      "name": "public_login_ok",
+      "detail": "2024214379 · 读者"
+    },
+    {
+      "name": "public_borrow_ok",
+      "detail": {
+        "book": "百年孤独",
+        "available_before": 2,
+        "available_after": 1
+      }
+    },
+    {
+      "name": "public_my_loans_ok",
+      "detail": {
+        "loan_id": 5,
+        "state": "borrowed",
+        "due_at": "2027-01-20T08:41:44+00:00",
+        "days_left": 30
+      }
+    },
+    {
+      "name": "public_return_ok",
+      "detail": {
+        "state": "returned",
+        "available_restored": 2
+      }
+    },
+    {
+      "name": "public_health_from_browser",
+      "detail": {
+        "status": "ok",
+        "service": "BookNest",
+        "version": "1.0.0",
+        "time": "2026-12-21T08:41:56+00:00",
+        "database": "persistent"
+      }
+    },
+    {
+      "name": "no_browser_console_errors",
+      "detail": []
+    }
+  ],
+  "console_errors": [],
+  "evidence_screenshots": [
+    "public-01-catalog-reader.png",
+    "public-02-borrow-success.png",
+    "public-03-my-loans-borrowed.png",
+    "public-04-return-confirm.png",
+    "public-05-my-loans-returned.png"
+  ]
+}

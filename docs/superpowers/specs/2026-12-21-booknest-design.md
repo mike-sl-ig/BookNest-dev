@@ -25,12 +25,12 @@ BookNest（栖书）是一个面向高校读者的轻量图书借阅 Web 应用�
 | 测试 | Python `unittest` + Playwright 无头浏览器冒烟测试 | 同时覆盖领域规则、HTTP API 和真实界面 |
 | 版本控制 | Git + GitHub 远程仓库 `BookNest-dev` | 分支、冲突、合并、提交历史可审计 |
 | 项目管理 | GitHub Issues / Milestone（Sprint）并关联代码仓库与 Wiki | 工作项、负责人、状态、迭代可跟踪 |
-| 部署 | 云主机/本机进程 + Cloudflare Quick Tunnel HTTPS 公网入口 | 无需购买域名即可公网验收；临时地址会在报告中注明 |
+| 部署 | 云主机/本机进程 + Serveo SSH 反向隧道 HTTPS 公网入口（Cloudflare Quick Tunnel 申请遇 429 后的实际可用替代） | 无需购买域名即可公网验收；临时地址会在报告中注明 |
 
 ## 4. 架构与数据流
 
 ```
-浏览器 SPA ──HTTPS──> Cloudflare 临时隧道 ──HTTP──> Python Web/JSON 服务 ──SQLite 事务──> data/booknest.db
+浏览器 SPA ──HTTPS──> Serveo SSH 临时反向隧道 ──HTTP──> Python Web/JSON 服务 ──SQLite 事务──> data/booknest.db
                                                       │
                                                       └─ 静态资源：index.html / app.js / styles.css
 ```
@@ -107,6 +107,6 @@ BookNest（栖书）是一个面向高校读者的轻量图书借阅 Web 应用�
 
 ## 10. 约束与已知边界
 
-- 公网地址采用临时 Quick Tunnel，仅在本机服务与隧道进程存活时有效；它满足“可公网访问”的实验验收，不等同于生产级 SLA。永久部署可将同一仓库部署到任意云主机或容器，只需设置 `BOOKNEST_DB` 与 `PORT`。
+- 公网地址采用临时 Serveo SSH 反向隧道（原计划的 Cloudflare Quick Tunnel 返回 429），仅在本机服务与隧道进程存活时有效；它满足“可公网访问”的实验验收，不等同于生产级 SLA。永久部署可将同一仓库部署到任意云主机或容器，只需设置 `BOOKNEST_DB` 与 `PORT`。
 - 演示种子包含管理员账号与示例读者账号，仅用于课程验收，不应用于真实生产环境。
 - SQLite 单机文件适合中小规模；更大并发需要迁移到服务器型数据库并把领域服务拆分为独立进程。
